@@ -6,4 +6,4 @@ teknisi acount rotisusu909@gmail.com
 pw(rotiman1)
 
 design nya masih tidak sesuai rancangan karena kan laptop dan alat yang ku gunakan sedang tidak bisa berfungsi..
-(motherboard terbakar..)
+(motherboard nya terbakar..)
