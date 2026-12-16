@@ -1,0 +1,277 @@
+/* =========================================================
+   SCHOOL CARE - LOGIN PAGE
+   Bergantung pada assets/css/tampilan.css (variabel --sc-*)
+   Foto latar opsional: assets/image/gedung-sekolah.jpg
+   ========================================================= */
+
+.auth-login-page{
+    --au-teal:#00BCC6; --au-teal-deep:#0A93A0; --au-navy:#0B2A4A;
+    --au-link:#0899AD; --au-strip:#E6EDF5;
+    --au-header-h:5.75rem;
+
+    margin:0; min-height:100vh; display:flex; flex-direction:column;
+    background:var(--sc-page); color:var(--sc-text);
+    overflow-x:hidden;
+}
+:root[data-theme="dark"] .auth-login-page{
+    --au-navy:#E9F2FC; --au-link:#36C8BE; --au-strip:#0B1422;
+}
+.auth-login-page *{box-sizing:border-box}
+.auth-login-page h1,.auth-login-page h2,.auth-login-page p{margin:0}
+.auth-login-page button{cursor:pointer;border:0;background:none;color:inherit}
+.auth-login-page :focus-visible{outline:2px solid var(--au-teal);outline-offset:2px}
+.auth-login-page .ic{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.auth-login-page .ic-fill{fill:currentColor;stroke:none}
+.auth-login-page .ic-sm{width:1rem;height:1rem}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.auth-login-page .site-header{position:relative;z-index:6;height:var(--au-header-h);display:flex;align-items:center;gap:1.75rem;padding:0 3.5rem;background:linear-gradient(90deg,#F6FAFF 0%,#E6F0FB 55%,#CFE2F6 100%);box-shadow:0 4px 24px rgba(30,100,190,.22);overflow:hidden;}
+.auth-login-page .site-header::before,
+.auth-login-page .site-header::after{left:0;right:0;top:auto;bottom:0;width:auto;height:2px;background:linear-gradient(90deg,transparent,rgba(0,200,215,.7) 50%,transparent);}
+.auth-login-page .site-header::before{right:13rem;width:34rem;background:linear-gradient(115deg,transparent 0 22%,rgba(255,255,255,.75) 22% 27%,transparent 27% 36%,rgba(255,255,255,.55) 36% 39%,rgba(150,195,235,.75) 45% 66%,rgba(40,100,170,.95) 66% 80%,transparent 80%);}
+.auth-login-page .site-header::after{
+    right:20rem; width:12.5rem;
+    background:linear-gradient(135deg,#25588A,#0B2A4A);
+    clip-path:polygon(60% 0,100% 0,40% 100%,0 100%);
+}
+.auth-login-page .site-header>*{position:relative;z-index:1}
+
+.auth-login-page .header-brand{display:flex;align-items:center;padding-right:1.75rem;border-right:2px solid var(--au-navy)}
+.auth-login-page .header-logo{display:block;height:4.1rem;width:auto;mix-blend-mode:multiply}
+:root[data-theme="dark"] .auth-login-page .header-logo{
+    mix-blend-mode:normal; background:#fff; border-radius:.75rem; padding:.3rem .6rem;
+}
+
+.auth-login-page .header-nav{display:flex;align-items:center;margin:0 auto 0 2.25rem}
+.auth-login-page .header-nav a{display:flex;align-items:center;gap:.6rem;padding:0 2rem;color:var(--sc-primary-soft);font-size:.9375rem;font-weight:500;text-decoration:none;border-left:1px solid var(--sc-border);}
+.auth-login-page .header-nav a:first-child{border:0;padding-left:0}
+.auth-login-page .header-nav a.is-current{font-weight:700;color:var(--sc-primary)}
+.auth-login-page .header-nav a:hover{color:var(--au-teal)}
+.auth-login-page .header-nav .ic{width:1.5rem;height:1.5rem}
+
+.auth-login-page .header-actions{display:flex;align-items:center;gap:1rem}
+.auth-login-page .theme-switch{
+    display:flex; width:6.25rem; padding:.2rem; border-radius:99px;
+    background:var(--sc-surface-raised); box-shadow:0 2px 8px rgba(10,60,100,.18);
+}
+.auth-login-page .theme-option{flex:1;height:2.25rem;border-radius:99px;display:grid;place-items:center;color:var(--sc-subtle)}
+.auth-login-page .theme-option.is-active{color:#fff;background:linear-gradient(90deg,#0AA4B0,#08C5CD);box-shadow:0 0 16px rgba(0,210,220,.65);}
+.auth-login-page .header-pill{
+    height:2.875rem; display:flex; align-items:center; justify-content:center; gap:.5rem;
+    border-radius:99px; background:var(--sc-surface-raised); color:var(--sc-primary-soft);
+    font-weight:600; box-shadow:0 2px 8px rgba(10,60,100,.18);
+}
+.auth-login-page .pill-font{width:5.1rem}
+.auth-login-page .pill-gear{width:3.5rem}
+.auth-login-page .header-pill[aria-expanded="true"]{color:var(--au-teal)}
+
+
+/* =========================================================
+   PANEL PENGATURAN TAMPILAN
+   ========================================================= */
+.auth-login-page .appearance-panel[hidden]{display:none}
+.auth-login-page .appearance-panel{position:fixed;z-index:20;top:7.4rem;right:1.4rem;width:18.9rem;max-height:calc(100vh - 8.4rem);overflow-y:auto;padding:1.1rem 1.1rem .9rem;border-radius:1.1rem;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);color:var(--sc-text);border:1px solid rgba(110,230,240,.7);box-shadow:0 18px 50px rgba(5,40,110,.35),0 0 28px rgba(0,220,235,.25);}
+.auth-login-page .appearance-panel-heading{display:flex;align-items:center;gap:.65rem;margin-bottom:.9rem}
+.auth-login-page .appearance-panel-heading .ic{width:2.1rem;height:2.1rem;padding:.4rem;border-radius:50%;background:var(--sc-surface-muted);color:var(--sc-primary-soft)}
+.auth-login-page .appearance-panel-heading h2{font-size:1.0625rem;font-weight:700}
+.auth-login-page .panel-close{margin-left:auto;color:var(--sc-primary-soft)}
+.auth-login-page .panel-label{display:block;margin:0 0 .6rem;padding:0;font-size:.875rem;font-weight:600}
+.auth-login-page .appearance-panel hr{border:0;border-top:1px solid var(--sc-border);margin:.9rem 0}
+
+.auth-login-page .mode-segment{
+    display:flex; height:2.6rem; overflow:hidden; border-radius:99px;
+    background:var(--sc-input); border:1px solid var(--sc-border);
+}
+.auth-login-page .mode-segment button{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:.5rem;
+    border-radius:99px; font-size:.8125rem; font-weight:600; color:var(--sc-muted);
+}
+.auth-login-page .mode-segment .ic{width:1.1rem;height:1.1rem}
+.auth-login-page .mode-segment .is-active{color:#fff;background:linear-gradient(90deg,#0AA4B0,#08C5CD)}
+
+.auth-login-page .font-options{border:0;margin:0;padding:0;min-width:0}
+.auth-login-page .font-option{display:flex;align-items:center;gap:.75rem;padding:.35rem 0;cursor:pointer}
+.auth-login-page .font-option input{
+    appearance:none; flex:none; margin:0; width:1.4rem; height:1.4rem;
+    border:1.5px solid var(--sc-subtle); border-radius:50%; background:var(--sc-surface);
+}
+.auth-login-page .font-option input:checked{border:.4rem solid var(--au-teal);box-shadow:0 0 0 1px var(--au-teal)}
+.auth-login-page .font-option strong{display:block;font-size:.875rem;font-weight:600}
+.auth-login-page .font-option small{color:var(--sc-muted);font-size:.75rem}
+
+.auth-login-page .scale-label-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.auth-login-page .scale-label-row .panel-label{margin:0}
+.auth-login-page .scale-label-row output{
+    padding:.25rem .85rem; border-radius:99px; background:rgba(0,188,198,.16);
+    color:var(--au-teal-deep); font-size:.75rem; font-weight:700;
+}
+:root[data-theme="dark"] .auth-login-page .scale-label-row output{color:var(--au-teal)}
+.auth-login-page .scale-row{display:flex;align-items:center;gap:.65rem}
+.auth-login-page .scale-step{
+    flex:none; width:1.5rem; height:1.5rem; display:grid; place-items:center; line-height:1;
+    border:1.5px solid var(--sc-subtle); border-radius:50%; color:var(--sc-muted);
+}
+.auth-login-page #scFontScale{
+    --sc-fill:40%; flex:1; min-width:0; height:.375rem; appearance:none; border-radius:99px; outline:0;
+    background:linear-gradient(90deg,var(--au-teal) var(--sc-fill),var(--sc-border) var(--sc-fill));
+}
+.auth-login-page #scFontScale::-webkit-slider-thumb{
+    appearance:none; width:1.1rem; height:1.1rem; border-radius:50%; background:#fff;
+    border:3px solid var(--au-teal); box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+.auth-login-page #scFontScale::-moz-range-thumb{width:.7rem;height:.7rem;border-radius:50%;background:#fff;border:3px solid var(--au-teal)}
+.auth-login-page .scale-range-labels{display:flex;justify-content:space-between;margin-top:.4rem;color:var(--sc-muted);font-size:.75rem}
+
+.auth-login-page .appearance-preview{
+    margin-top:.9rem; padding:.9rem; border-radius:.8rem;
+    background:var(--sc-input); border:1px solid var(--sc-border);
+}
+.auth-login-page .preview-label{color:var(--au-teal-deep);font-size:.6875rem;font-weight:700;letter-spacing:.04em}
+:root[data-theme="dark"] .auth-login-page .preview-label{color:var(--au-teal)}
+.auth-login-page .preview-title{font-size:1.65rem;font-weight:800;letter-spacing:-.02em;color:var(--au-navy)}
+.auth-login-page .preview-title span{color:var(--au-teal)}
+.auth-login-page .preview-copy{font-size:.875rem;font-weight:700}
+.auth-login-page .preview-text{margin:.5rem 0 .75rem;font-size:.72rem;line-height:1.4;color:var(--sc-muted)}
+.auth-login-page .preview-meta{text-align:center;font-size:.6875rem}
+
+.auth-login-page .appearance-reset{
+    width:100%; height:2.75rem; margin-top:.9rem; display:flex; align-items:center; justify-content:center; gap:.6rem;
+    border:1px solid var(--sc-border); border-radius:.75rem; background:var(--sc-surface);
+    font-size:.875rem; font-weight:600;
+}
+.auth-login-page .appearance-reset:hover{border-color:var(--au-teal);color:var(--au-teal)}
+
+
+/* =========================================================
+   STAGE (LATAR + 2 KOLOM)
+   ========================================================= */
+.auth-login-page .auth-container{
+    position:relative; flex:1; min-height:calc(100vh - var(--au-header-h));
+    display:grid; grid-template-columns:minmax(0,1fr) 28.4rem 23.75rem;
+    overflow:hidden; isolation:isolate;
+}
+/* Foto gedung + overlay biru. Jika foto belum ada, gradasi di bawahnya yang tampil. */
+.auth-login-page .auth-container::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(6,30,92,.8) 0%,rgba(18,64,160,.5) 48%,rgba(70,140,230,.08) 100%),url("../image/gedung-sekolah.jpg") center/cover no-repeat,repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.08) 46px 50px),linear-gradient(170deg,#7DB4F2 0%,#2F68C6 38%,#0A2A78 100%);}
+/* Segitiga diagonal teal di kanan bawah */
+.auth-login-page .auth-container::after{content:"";position:absolute;right:-3rem;bottom:0;z-index:-1;width:58rem;height:100%;background:linear-gradient(155deg,transparent 36%,rgba(255,255,255,.4) 36% 38%,transparent 38% 50%,rgba(0,225,235,.95) 50% 65%,rgba(12,76,160,.95) 65% 80%,#06214F 80%);clip-path:polygon(100% 0,100% 100%,18% 100%);filter:drop-shadow(0 0 20px rgba(0,230,240,.45));pointer-events:none;}
+
+
+/* =========================================================
+   BRAND / HERO
+   ========================================================= */
+.auth-login-page .brand-section{
+    position:relative; display:flex; flex-direction:column;
+    padding:12rem 1.25rem 2.5rem 6.4rem; color:#fff; min-width:0;
+}
+.auth-login-page .brand-section::after{content:"";position:absolute;left:-2rem;bottom:-1rem;z-index:-1;width:38rem;height:11rem;border-top:2px solid rgba(40,235,245,.9);border-radius:100% 0 0 0 / 70% 0 0 0;background:linear-gradient(180deg,rgba(0,40,120,.5),rgba(0,20,70,.2));box-shadow:0 -6px 24px rgba(0,230,240,.5);}
+.auth-login-page .brand-wordmark{font-size:clamp(3.75rem,6.35vw,6.6rem);font-weight:800;line-height:1;letter-spacing:-.03em}
+.auth-login-page .brand-wordmark span{background:linear-gradient(90deg,#1BE0E0,#00B4DC);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(0,230,240,.5))}
+.auth-login-page .brand-kicker{margin-top:.9rem;font-size:clamp(.875rem,1.55vw,1.625rem);font-weight:700;letter-spacing:.3em;color:#fff}
+.auth-login-page .brand-rule{display:block;width:6.2rem;height:.375rem;border-radius:9px;background:#14D6DC;box-shadow:0 0 14px rgba(0,230,240,.8);margin:1.6rem 0 1.9rem}
+.auth-login-page .brand-title{font-size:2.25rem;font-weight:700;line-height:1.2}
+.auth-login-page .brand-title span{color:#1BE0E0;text-shadow:0 0 18px rgba(0,230,240,.45)}
+.auth-login-page .brand-description{max-width:32.5rem;margin-top:.9rem;font-size:1.375rem;line-height:1.45;color:#E9F1FB}
+.auth-login-page .brand-features{display:flex;gap:2.5rem;margin-top:2.5rem}
+.auth-login-page .brand-feature{min-width:8.25rem;height:7.25rem;padding:0 .75rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;border:1.5px solid rgba(40,230,240,.9);border-radius:1.1rem;background:rgba(10,60,130,.35);box-shadow:0 0 16px rgba(0,220,235,.35),inset 0 0 18px rgba(0,200,220,.12);backdrop-filter:blur(4px);text-align:center;font-size:.9375rem;line-height:1.3;}
+.auth-login-page .brand-feature .ic{width:2.4rem;height:2.4rem;color:#22E3EA;filter:drop-shadow(0 0 6px rgba(0,230,240,.8))}
+.auth-login-page .brand-footer{display:flex;align-items:center;margin-top:auto;padding-top:2.5rem;font-size:.9375rem}
+.auth-login-page .brand-footer .footer-seal{width:3.4rem;height:3.4rem;margin-right:1.1rem;padding:.3rem;border-radius:50%;background:#fff;object-fit:contain;box-shadow:0 0 16px rgba(0,230,240,.45)}
+.auth-login-page .brand-footer span{padding:0 1.25rem;border-left:1.5px solid rgba(255,255,255,.4)}
+
+
+/* =========================================================
+   KARTU LOGIN
+   ========================================================= */
+.auth-login-page .login-section{position:relative;z-index:1;align-self:start;margin-top:6.25rem}
+.auth-login-page .login-card{min-height:41rem;padding:2.4rem 2.5rem 1.75rem;border-radius:1.6rem;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border:1px solid rgba(110,230,240,.75);box-shadow:0 24px 60px rgba(5,40,110,.35),0 0 32px rgba(0,220,235,.3);}
+.auth-login-page .login-heading{padding-left:1.35rem;border-left:4px solid;border-image:linear-gradient(180deg,#00BCC6,#0A5E8E) 1}
+.auth-login-page .eyebrow{font-size:.9375rem;font-weight:700;color:var(--au-teal-deep)}
+:root[data-theme="dark"] .auth-login-page .eyebrow{color:var(--au-teal)}
+.auth-login-page .login-heading h1{font-size:2.9rem;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--au-navy)}
+.auth-login-page .subtitle{margin-top:.4rem;font-size:.9rem;color:var(--sc-muted)}
+
+.auth-login-page .alert{margin-top:1.1rem;padding:.8rem 1rem;border:1px solid;border-radius:.75rem;font-size:.85rem;line-height:1.5}
+.auth-login-page .alert-error{background:var(--sc-danger-bg);color:var(--sc-danger-text);border-color:var(--sc-danger-border)}
+.auth-login-page .alert-success{background:var(--sc-success-bg);color:var(--sc-success-text);border-color:var(--sc-success-border)}
+
+.auth-login-page .form-group{margin-top:1.6rem}
+.auth-login-page .form-group label{display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;font-size:.95rem;font-weight:600}
+.auth-login-page .form-group label .ic{width:1.35rem;height:1.35rem;color:#0A6A80}
+:root[data-theme="dark"] .auth-login-page .form-group label .ic{color:var(--au-teal)}
+.auth-login-page .input-wrapper{position:relative;display:flex;align-items:center;height:3rem;overflow:hidden;border:1px solid var(--sc-input-border);border-radius:.75rem;background:var(--sc-input);}
+.auth-login-page .input-wrapper:focus-within{border-color:var(--au-teal);box-shadow:0 0 0 3px rgba(0,188,198,.2)}
+.auth-login-page .input-wrapper input{
+    flex:1; min-width:0; height:100%; padding:0 .9rem 0 3.1rem; border:0; outline:0;
+    background:none; color:var(--sc-text); font-size:.9rem;
+}
+.auth-login-page .input-wrapper input::placeholder{color:var(--sc-subtle)}
+.auth-login-page .password-toggle{height:100%;padding:0 1rem;color:var(--sc-text)}
+
+.auth-login-page .form-options{display:flex;align-items:center;justify-content:space-between;margin:1.25rem 0;font-size:.875rem}
+.auth-login-page .remember{display:flex;align-items:center;gap:.75rem;cursor:pointer}
+.auth-login-page .remember input{appearance:none;margin:0;width:1.25rem;height:1.25rem;border:1.5px solid var(--sc-subtle);border-radius:.25rem;background:var(--sc-surface)}
+.auth-login-page .remember input:checked{
+    border-color:var(--au-teal);
+    background:var(--au-teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3 3 7-7' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E");
+}
+.auth-login-page .forgot-link,
+.auth-login-page .register-link a{color:var(--au-link);font-weight:600;text-decoration:none}
+.auth-login-page .forgot-link:hover,
+.auth-login-page .register-link a:hover{text-decoration:underline}
+
+.auth-login-page .login-button{width:100%;height:3.4rem;display:flex;align-items:center;justify-content:center;gap:.75rem;border-radius:.9rem;color:#fff;font-size:1.0625rem;font-weight:700;background:linear-gradient(90deg,#0A97A4,#00D1D6);box-shadow:0 8px 22px rgba(0,190,205,.45),0 0 18px rgba(0,220,235,.35);}
+.auth-login-page .login-button:hover{filter:brightness(1.07)}
+.auth-login-page .login-button:active{transform:translateY(1px)}
+
+.auth-login-page .divider-text{display:flex;align-items:center;gap:.9rem;margin:1rem 0 .5rem;font-size:.8125rem;color:var(--sc-muted)}
+.auth-login-page .divider-text::before,
+.auth-login-page .divider-text::after{content:"";flex:1;height:1px;background:var(--sc-border)}
+.auth-login-page .google-button{
+    width:100%; height:3.1rem; display:flex; align-items:center; justify-content:center; gap:.65rem;
+    border:1px solid var(--sc-border); border-radius:.9rem; background:var(--sc-surface);
+    font-size:.9375rem; font-weight:600;
+}
+.auth-login-page .google-button svg{width:1.5rem;height:1.5rem}
+.auth-login-page .google-button[aria-disabled="true"]{cursor:not-allowed}
+
+.auth-login-page .register-link{margin-top:1.6rem;text-align:center;font-size:.9375rem}
+.auth-login-page .register-link span{margin-right:.25rem}
+.auth-login-page .login-footer{margin-top:1.6rem;text-align:center;font-size:.75rem;color:var(--sc-muted)}
+
+
+/* =========================================================
+   DETAIL TAMBAHAN (ikon input, badge ukuran, mode gelap)
+   ========================================================= */
+.auth-login-page .input-icon{position:absolute;left:.95rem;width:1.15rem;height:1.15rem;color:var(--sc-subtle);opacity:.8;pointer-events:none}
+.auth-login-page .scale-label-row output::after{content:"";display:inline-block;width:.4rem;height:.4rem;margin:0 0 .15rem .45rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+:root[data-theme="dark"] .auth-login-page .site-header{background:linear-gradient(90deg,#0B1828,#10294A 60%,#143A66)}
+:root[data-theme="dark"] .auth-login-page .login-card{background:rgba(15,28,46,.9)}
+:root[data-theme="dark"] .auth-login-page .appearance-panel{background:rgba(15,28,46,.94)}
+
+
+/* =========================================================
+   RESPONSIF
+   ========================================================= */
+@media (max-width:1180px){
+    .auth-login-page .auth-container{grid-template-columns:minmax(0,1fr);justify-items:center}
+    .auth-login-page .brand-section{padding:3.5rem 1.5rem 1rem;align-items:center;text-align:center}
+    .auth-login-page .brand-features{flex-wrap:wrap;justify-content:center;gap:1rem}
+    .auth-login-page .brand-footer{display:none}
+    .auth-login-page .login-section{width:min(28.4rem,92vw);margin:1.25rem 0 3.5rem}
+    .auth-login-page .header-nav,
+    .auth-login-page .site-header::before,
+    .auth-login-page .site-header::after{display:none}
+    .auth-login-page .site-header{padding:0 1.25rem}
+}
+@media (max-width:560px){
+    .auth-login-page .header-brand{border:0;padding:0}
+    .auth-login-page .header-logo{height:3rem}
+    .auth-login-page .theme-switch{display:none}
+    .auth-login-page .login-card{padding:1.75rem 1.4rem 1.4rem;min-height:0}
+    .auth-login-page .brand-title{font-size:1.6rem}
+    .auth-login-page .brand-description{font-size:1.1rem}
+    .auth-login-page .appearance-panel{left:.75rem;right:.75rem;width:auto}
+}

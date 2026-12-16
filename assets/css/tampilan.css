@@ -1,0 +1,141 @@
+:root {
+    color-scheme: light;
+
+    --sc-font-scale: 1;
+    --sc-font-family: "Inter", "Segoe UI", Arial, sans-serif;
+
+    /* LIGHT MODE */
+    --sc-page: #F4F7F9;
+    --sc-surface: #FFFFFF;
+    --sc-surface-muted: #EDF2F6;
+    --sc-surface-raised: #FFFFFF;
+    --sc-primary: #102C4C;
+    --sc-primary-soft: #294865;
+    --sc-accent: #0F766E;
+    --sc-accent-bright: #10AFA7;
+    --sc-text: #19344F;
+    --sc-muted: #687D91;
+    --sc-subtle: #91A1B2;
+    --sc-border: #D9E3EB;
+    --sc-input: #F8FAFC;
+    --sc-input-border: #CBD8E4;
+    --sc-success-bg: #EAF8F4;
+    --sc-success-text: #176B5D;
+    --sc-success-border: #C8E9DF;
+    --sc-danger-bg: #FFF1F0;
+    --sc-danger-text: #A43E38;
+    --sc-danger-border: #F3D1CE;
+    --sc-brand-panel: #102C4C;
+    --sc-brand-panel-deep: #0B2038;
+    --sc-brand-text: #F5FAFF;
+    --sc-brand-muted: #C2D0DE;
+    --sc-shadow-sm:
+        0 5px 18px rgba(16, 44, 76, .06);
+    --sc-shadow-lg:
+        0 22px 60px rgba(16, 44, 76, .10);
+    font-family: var(--sc-font-family);
+    font-size: calc(100% * var(--sc-font-scale));
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --sc-page: #0B1422;
+    --sc-surface: #111E2F;
+    --sc-surface-muted: #17283C;
+    --sc-surface-raised: #16253A;
+    --sc-primary: #E3EDF6;
+    --sc-primary-soft: #B9CADB;
+    --sc-accent: #36C8BE;
+    --sc-accent-bright: #21BDB3;
+    --sc-text: #E2ECF5;
+    --sc-muted: #A1B2C4;
+    --sc-subtle: #8398AD;
+    --sc-border: #2A4056;
+    --sc-input: #142338;
+    --sc-input-border: #354B62;
+    --sc-success-bg: #12352F;
+    --sc-success-text: #A5E6D4;
+    --sc-success-border: #24594E;
+    --sc-danger-bg: #3B2429;
+    --sc-danger-text: #FFC1BB;
+    --sc-danger-border: #694047;
+    --sc-brand-panel: #081525;
+    --sc-brand-panel-deep: #06101D;
+    --sc-brand-text: #F2F7FC;
+    --sc-brand-muted: #A9BDCF;
+    --sc-shadow-sm:
+        0 5px 18px rgba(0, 0, 0, .18);
+    --sc-shadow-lg:
+        0 22px 60px rgba(0, 0, 0, .28);
+}
+
+/* =========================================================
+   pengaturan FONT
+========================================================= */
+:root[data-font="Inter"] {
+    --sc-font-family:
+        "Inter", "Segoe UI", Arial, sans-serif;
+}
+:root[data-font="Roboto"] {
+    --sc-font-family:
+        "Roboto", "Segoe UI", Arial, sans-serif;
+}
+:root[data-font="Poppins"] {
+    --sc-font-family:
+        "Poppins", "Segoe UI", Arial, sans-serif;
+}
+:root[data-font="Open Sans"] {
+    --sc-font-family:
+        "Open Sans", "Segoe UI", Arial, sans-serif;
+}
+:root[data-font="System UI"] {
+    --sc-font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+/* =========================================================
+   pengaturan TYPOGRAPHY
+========================================================= */
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+    font-family: var(--sc-font-family);
+}
+body {
+    font-family: var(--sc-font-family);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   pengaturan ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+}

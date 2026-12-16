@@ -1,0 +1,11 @@
+/config/mail.local.php
+/vendor/
+
+# User-uploaded ticket files (store outside source control)
+storage/ticket-attachments/*
+!storage/ticket-attachments/.htaccess
+
+# Do not commit database dumps containing user or ticket data.
+/database/*.sql
+/config/database.php
+/database/*.sql
